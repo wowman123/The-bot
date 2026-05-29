@@ -6,7 +6,13 @@ import torch
 import glob
 
 # Add melotts_repo to path
-sys.path.append(os.path.join(os.getcwd(), 'melotts_repo'))
+script_dir = os.path.dirname(os.path.abspath(__file__))
+melotts_path = os.path.join(script_dir, 'melotts_repo')
+sys.path.insert(0, melotts_path)
+
+if not os.path.exists(os.path.join(melotts_path, 'melo')):
+    print(f"ERROR: 'melo' folder not found in {melotts_path}")
+    sys.exit(1)
 
 from openvoice import se_extractor
 from openvoice.api import ToneColorConverter

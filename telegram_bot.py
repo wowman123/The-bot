@@ -9,11 +9,28 @@ from telegram import Update
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, filters
 
 # Add melotts_repo to path
-sys.path.append(os.path.join(os.getcwd(), 'melotts_repo'))
+script_dir = os.path.dirname(os.path.abspath(__file__))
+melotts_path = os.path.join(script_dir, 'melotts_repo')
+sys.path.insert(0, melotts_path)
 
-from openvoice import se_extractor
-from openvoice.api import ToneColorConverter
-from melo.api import TTS
+if not os.path.exists(os.path.join(melotts_path, 'melo')):
+    print(f"ERROR: 'melo' folder not found in {melotts_path}")
+    print("Please ensure you have cloned the repository correctly or downloaded the melotts_repo folder.")
+    sys.exit(1)
+
+try:
+    from openvoice import se_extractor
+    from openvoice.api import ToneColorConverter
+except ImportError as e:
+    print(f"ERROR: Could not import openvoice. Make sure you are running the script from the root folder. Details: {e}")
+    sys.exit(1)
+
+try:
+    from melo.api import TTS
+except ImportError as e:
+    print(f"ERROR: Could not import melo. Details: {e}")
+    print(f"Current sys.path: {sys.path}")
+    sys.exit(1)
 
 dotenv.load_dotenv()
 
